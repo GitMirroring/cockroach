@@ -19,7 +19,7 @@ AM_INIT_AUTOMAKE([dist-xz])
 AM_CONFIG_HEADER(src/config.h)
 
 # Minimum Autoconf version required.
-AC_PREREQ(2.60)
+AC_PREREQ(2.64)
 
 AC_CONFIG_MACRO_DIR([m4])
 
@@ -57,6 +57,9 @@ AM_CONDITIONAL([ROACH_ARCH_SPARC64],[test "$ROACH_ARCH" = "sparc64"])
 
 AC_PROG_LIBTOOL
 LT_INIT([dlopen])
+
+# We use dlopen.
+AC_SEARCH_LIBS([dlopen], [dl])
 
 # GNU help2man creates man pages from --help output; in many cases, this
 # is sufficient, and obviates the need to maintain man pages separately.
